@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hair by Julia — Frisörsalong i Mariehamn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FDF9F5;
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --gold-dark: #9E7A45;
+    --charcoal: #2A2520;
+    --stone: #7A726A;
+    --blush: #E8D5C4;
+    --deep: #1A1512;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 48px;
+    background: transparent;
+    transition: background 0.4s, box-shadow 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(250,247,242,0.96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 rgba(201,169,110,0.2);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-book {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    padding: 10px 22px;
+    transition: all 0.25s;
+  }
+  .nav-book:hover {
+    background: var(--gold);
+    color: #fff;
+  }
+  .hamburger { display: none; cursor: pointer; }
+  .hamburger span {
+    display: block; width: 24px; height: 1px;
+    background: var(--charcoal); margin: 6px 0;
+    transition: all 0.3s;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 64px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(52px, 6vw, 88px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--deep);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-dark);
+  }
+  .hero-sub {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--stone);
+    max-width: 380px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .btn-primary {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--gold-dark);
+    padding: 16px 36px;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-primary:hover {
+    background: var(--charcoal);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(42,37,32,0.15);
+  }
+  .btn-ghost {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--stone);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--gold-dark); }
+  .btn-ghost::after { content: '→'; font-size: 16px; transition: transform 0.2s; }
+  .btn-ghost:hover::after { transform: translateX(4px); }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(201,169,110,0.2);
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--gold-dark);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-top: 4px;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-visual {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #E8D5C4 0%, #C9A96E 40%, #9E7A45 100%);
+  }
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(255,255,255,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,169,110,0.4) 0%, transparent 50%);
+  }
+  .hero-visual-text {
+    position: absolute;
+    bottom: 60px;
+    left: 40px;
+    right: 40px;
+  }
+  .hero-quote {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.4;
+  }
+  .hero-quote-attr {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-top: 12px;
+  }
+  .hero-badge {
+    position: absolute;
+    top: 60px;
+    right: 40px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    animation: rotateBadge 20s linear infinite;
+  }
+  .hero-badge-num {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 300;
+    color: #fff;
+    line-height: 1;
+  }
+  .hero-badge-text {
+    font-family: var(--sans);
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    text-align: center;
+    margin-top: 2px;
+  }
+
+  /* ── RIBBON ── */
+  .ribbon {
+    background: var(--charcoal);
+    padding: 16px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ribbon-inner {
+    display: inline-flex;
+    gap: 0;
+    animation: marquee 22s linear infinite;
+  }
+  .ribbon-item {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    padding: 0 36px;
+  }
+  .ribbon-dot {
+    color: var(--gold);
+    opacity: 0.5;
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 120px 80px;
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 64px;
+  }
+  .section-label {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--deep);
+  }
+  .section-title em { font-style: italic; color: var(--gold-dark); }
+  .section-sub {
+    font-family: var(--sans);
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--stone);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--gold-light);
+  }
+  .section-sub:hover { color: var(--gold-dark); }
+  .section-sub::after { content: '→'; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .service-card {
+    background: var(--warm-white);
+    padding: 44px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s;
+    cursor: default;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0);
+    transition: transform 0.35s;
+  }
+  .service-card:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(42,37,32,0.08); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    font-family: var(--serif);
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 20px;
+    transition: color 0.3s;
+  }
+  .service-card:hover .service-icon { color: var(--gold); }
+  .service-name {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--deep);
+    margin-bottom: 10px;
+  }
+  .service-desc {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--stone);
+  }
+  .service-from {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-top: 20px;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+  }
+  .about-visual {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--blush), var(--gold-light), var(--gold));
+  }
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 80%, rgba(255,255,255,0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at 75% 30%, rgba(158,122,69,0.3) 0%, transparent 40%);
+  }
+  .about-visual-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+  }
+  .about-monogram {
+    font-family: var(--serif);
+    font-size: 160px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.25);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    user-select: none;
+  }
+  .about-year-tag {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 16px 24px;
+  }
+  .about-year {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 300;
+    color: #fff;
+    line-height: 1;
+  }
+  .about-year-label {
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-top: 4px;
+  }
+
+  .about-content {
+    padding: 80px 80px 80px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--warm-white);
+  }
+  .about-content .section-label { margin-bottom: 8px; }
+  .about-content .section-title { margin-bottom: 28px; }
+  .about-text {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--stone);
+    margin-bottom: 16px;
+  }
+  .about-text strong {
+    font-weight: 400;
+    color: var(--charcoal);
+  }
+  .about-products {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(201,169,110,0.2);
+  }
+  .about-products-label {
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 14px;
+  }
+  .product-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .product-tag {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--gold-dark);
+    border: 1px solid var(--gold-light);
+    padding: 6px 14px;
+    background: rgba(201,169,110,0.06);
+  }
+
+  /* ── TEAM ── */
+  .team {
+    padding: 120px 80px;
+    background: var(--charcoal);
+    text-align: center;
+  }
+  .team .section-label { color: var(--gold); }
+  .team .section-title { color: #fff; margin-bottom: 16px; }
+  .team-sub {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 64px;
+  }
+  .team-number {
+    font-family: var(--serif);
+    font-size: clamp(80px, 15vw, 160px);
+    font-weight: 300;
+    color: rgba(201,169,110,0.15);
+    line-height: 0.9;
+    position: relative;
+    display: inline-block;
+  }
+  .team-number::after {
+    content: 'frisörer i vårt team';
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .team-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 80px;
+    padding-top: 64px;
+    border-top: 1px solid rgba(201,169,110,0.15);
+  }
+  .team-feature {
+    text-align: left;
+  }
+  .feature-num {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .feature-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .feature-text {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* ── BOOKING CTA ── */
+  .booking-cta {
+    padding: 120px 80px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 60px;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .booking-cta::before {
+    content: 'BOKA';
+    font-family: var(--serif);
+    font-size: 240px;
+    font-weight: 300;
+    color: rgba(201,169,110,0.06);
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    letter-spacing: -0.04em;
+  }
+  .cta-content .section-label { margin-bottom: 8px; }
+  .cta-content .section-title { margin-bottom: 16px; }
+  .cta-text {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--stone);
+    max-width: 460px;
+  }
+  .cta-card {
+    background: var(--warm-white);
+    border: 1px solid rgba(201,169,110,0.2);
+    padding: 44px;
+    min-width: 280px;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-card-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--deep);
+    margin-bottom: 24px;
+  }
+  .cta-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .cta-info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .cta-info-icon {
+    font-size: 14px;
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .cta-info-text {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--stone);
+    line-height: 1.4;
+  }
+  .cta-info-text strong {
+    display: block;
+    font-weight: 400;
+    color: var(--charcoal);
+    font-size: 14px;
+  }
+  .btn-book-large {
+    display: block;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--gold-dark);
+    padding: 18px;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.25s;
+    width: 100%;
+  }
+  .btn-book-large:hover {
+    background: var(--charcoal);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(42,37,32,0.15);
+  }
+  .btn-call {
+    display: block;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--stone);
+    text-align: center;
+    text-decoration: none;
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid rgba(201,169,110,0.3);
+    transition: all 0.25s;
+  }
+  .btn-call:hover { border-color: var(--gold); color: var(--gold-dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    padding: 60px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .footer-brand {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 300;
+    color: #fff;
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+  .footer-brand span { color: var(--gold); }
+  .footer-tagline {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.6;
+  }
+  .footer-col-title {
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .footer-links a {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold-light); }
+  .footer-copy {
+    background: var(--deep);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 20px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy-text {
+    font-family: var(--sans);
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.08em;
+  }
+  .footer-social {
+    display: flex;
+    gap: 20px;
+  }
+  .footer-social a {
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-social a:hover { color: var(--gold); }
+
+  /* ── DEMO BANNER ── */
+  .demo-banner {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(42,37,32,0.95);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(201,169,110,0.3);
+    padding: 16px 20px;
+    z-index: 999;
+    max-width: 260px;
+    animation: slideIn 0.6s 1.5s both;
+  }
+  .demo-banner-title {
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .demo-banner-text {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .demo-banner-cta {
+    display: block;
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--gold-dark);
+    padding: 9px 14px;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.2s;
+  }
+  .demo-banner-cta:href { background: var(--charcoal); }
+  .demo-close {
+    position: absolute;
+    top: 10px; right: 12px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.3);
+    cursor: pointer;
+    background: none;
+    border: none;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+  .demo-close:hover { color: #fff; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes rotateBadge {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .nav-links, .nav-book { display: none; }
+    .hamburger { display: block; }
+
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 100px 24px 48px; }
+    .hero-right { height: 340px; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+
+    .services { padding: 80px 24px; }
+    .services-grid { grid-template-columns: 1fr; gap: 2px; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+
+    .about { grid-template-columns: 1fr; }
+    .about-visual { height: 300px; }
+    .about-content { padding: 60px 24px; }
+
+    .team { padding: 80px 24px; }
+    .team-features { grid-template-columns: 1fr; gap: 32px; }
+
+    .booking-cta { grid-template-columns: 1fr; padding: 80px 24px; }
+    .booking-cta::before { display: none; }
+
+    footer { grid-template-columns: 1fr; padding: 48px 24px; }
+    .footer-copy { padding: 16px 24px; flex-direction: column; gap: 10px; }
+
+    .demo-banner { bottom: 12px; right: 12px; left: 12px; max-width: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Hair <span>by Julia</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Tjänster</a></li>
+    <li><a href="#about">Om oss</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+  </ul>
+  <a href="https://cliento.com/business/hair-by-julia-hairbyjulia/#service" target="_blank" class="nav-book">Boka tid</a>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Frisörsalong · Mariehamn sedan 2010</div>
+    <h1 class="hero-title">
+      Ditt hår.<br>
+      Vår <em>passion.</em>
+    </h1>
+    <p class="hero-sub">
+      Vi är sju dedikerade frisörer i hjärtat av Mariehamn. Från vardagliga klippningar till avancerade färgningar — vi skapar håret du alltid drömt om.
+    </p>
+    <div class="hero-actions">
+      <a href="https://cliento.com/business/hair-by-julia-hairbyjulia/#service" target="_blank" class="btn-primary">Boka din tid</a>
+      <a href="#services" class="btn-ghost">Utforska tjänster</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Års erfarenhet</div>
+      </div>
+      <div>
+        <div class="stat-num">7</div>
+        <div class="stat-label">Frisörer</div>
+      </div>
+      <div>
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Nöjda kunder</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-badge">
+        <div class="hero-badge-num">★</div>
+        <div class="hero-badge-text">Top<br>Salong</div>
+      </div>
+      <div class="hero-visual-text">
+        <div class="hero-quote">"Skönhet börjar med välmående hår."</div>
+        <div class="hero-quote-attr">— Hair by Julia, Mariehamn</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RIBBON -->
+<div class="ribbon">
+  <div class="ribbon-inner">
+    <span class="ribbon-item">Klippning</span><span class="ribbon-dot">·</span>
+    <span class="ribbon-item">Färgning</span><span class="ribbon-dot">·</span>
+    <span class="ribbon-item">Hårförlängning</span><span class="ribbon-dot">·</span>
+    <span class="ribbon-item">Kevin Murphy</span><span class="ribbon-dot">·</span>
+    <span class="ribbon-item">Feststyling</span><span class="ribbon-dot">·</span>
+    <span class="ribbon-item">Bryn & Fransar</span><span class="ribbon-dot">·</span>
+    <span class="ribbon-item">Slingor</span><span class="ribbon-dot">·</span>
+    <span class="ribbon-item">Hårvård</span><span class="ribbon-dot">·</span>
+    <span class="ribbon-item">Klippning</span><span class="ribbon-dot">·</span>
+    <span class="ribbon-item">Färgning</span><span class="ribbon-dot">·</span>
+    <span class="ribbon-item">Hårförlängning</span><span class="ribbon-dot">·</span>
+    <span class="ribbon-item">Kevin Murphy</span><span class="ribbon-dot">·</span>
+    <span class="ribbon-item">Feststyling</span><span class="ribbon-dot">·</span>
+    <span class="ribbon-item">Bryn & Fransar</span><span class="ribbon-dot">·</span>
+    <span class="ribbon-item">Slingor</span><span class="ribbon-dot">·</span>
+    <span class="ribbon-item">Hårvård</span><span class="ribbon-dot">·</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Vad vi gör</div>
+      <h2 class="section-title">Tjänster för <em>varje tillfälle</em></h2>
+    </div>
+    <a href="https://cliento.com/business/hair-by-julia-hairbyjulia/#service" target="_blank" class="section-sub">Se alla priser</a>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">✂</div>
+      <div class="service-name">Klippning</div>
+      <div class="service-desc">Från enkel klippning till avancerade tekniker. Vi anpassar alltid till ditt hår och din livsstil — oavsett om du vill ha en liten förändring eller total förvandling.</div>
+      <div class="service-from">Från 450 kr</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◉</div>
+      <div class="service-name">Färgning & Slingor</div>
+      <div class="service-desc">Avancerade färgtekniker med ekologiska produkter. Balayage, slingor, toning och helhetssfärg — vi skapar den nyans du drömmer om med minimalt slitage.</div>
+      <div class="service-from">Från 890 kr</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⟡</div>
+      <div class="service-name">Hårförlängning</div>
+      <div class="service-desc">Längre, fylligare hår med naturliga metoder. Vi arbetar med högkvalitativa extensions som ser naturliga ut och sitter bekvämt i månader.</div>
+      <div class="service-from">Offert</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✦</div>
+      <div class="service-name">Feststyling</div>
+      <div class="service-desc">Bröllop, bal, fest eller galakväll — vi skapar hårfrisyren som kompletterar ditt utseende och håller hela kvällen. Boka i god tid!</div>
+      <div class="service-from">Från 650 kr</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◈</div>
+      <div class="service-name">Bryn & Fransar</div>
+      <div class="service-desc">Perfekt formade bryn och välvårdade fransar som ramar in ditt ansikte. Färgning, formning och behandlingar som lyfter hela ditt uttryck.</div>
+      <div class="service-from">Från 180 kr</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">♡</div>
+      <div class="service-name">Hårvård</div>
+      <div class="service-desc">Intensiva vårdbehandlingar med Kevin Murphy och Living Proof. Återfukta, reparera och stärk ditt hår med behandlingar anpassade för just ditt hår.</div>
+      <div class="service-from">Från 290 kr</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="about-visual-overlay">
+      <div class="about-monogram">HbJ</div>
+    </div>
+    <div class="about-year-tag">
+      <div class="about-year">2010</div>
+      <div class="about-year-label">Grundat i Mariehamn</div>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="section-label">Om oss</div>
+    <h2 class="section-title">En salong med<br><em>hjärta & hantverk</em></h2>
+    <p class="about-text">
+      Hair by Julia öppnade 2010 med en tydlig vision: att vara Mariehamns mest omhändertagande frisörsalong. Idag är vi <strong>sju passionerade frisörer</strong> som tillsammans har hundratals år av erfarenhet och oändlig kärlek till hår.
+    </p>
+    <p class="about-text">
+      Vi välkomnar dig på <strong>Torggatan 8A</strong> mitt i centrala Mariehamn — ett stenkast från torget. Hos oss är du aldrig en i mängden. Vi lyssnar, rådger och skapar tillsammans med dig.
+    </p>
+    <div class="about-products">
+      <div class="about-products-label">Våra produktmärken</div>
+      <div class="product-tags">
+        <span class="product-tag">Kevin Murphy</span>
+        <span class="product-tag">Living Proof</span>
+        <span class="product-tag">Authentic Beauty Concept</span>
+        <span class="product-tag">Eleven</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+  <div class="section-label">Teamet</div>
+  <h2 class="section-title">Experterna <em>bakom håret</em></h2>
+  <p class="team-sub">Tillsammans är vi starka — sju frisörer med unika specialiteter</p>
+  <div class="team-number">7</div>
+  <div class="team-features">
+    <div class="team-feature">
+      <div class="feature-num">15+</div>
+      <div class="feature-title">Års erfarenhet</div>
+      <div class="feature-text">Sedan 2010 har vi byggt upp ett av Ålands mest erfarna frisörteam med kontinuerlig utbildning.</div>
+    </div>
+    <div class="team-feature">
+      <div class="feature-num">4</div>
+      <div class="feature-title">Premiummärken</div>
+      <div class="feature-text">Vi arbetar enbart med ledande hårvårdsprodukter — Kevin Murphy, Living Proof, ABC och Eleven.</div>
+    </div>
+    <div class="team-feature">
+      <div class="feature-num">96%</div>
+      <div class="feature-title">Nöjda kunder</div>
+      <div class="feature-text">Vår kundnöjdhet talar för sig själv. Välkommen att se varför Mariehamn väljer oss.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING CTA -->
+<section class="booking-cta" id="contact">
+  <div class="cta-content">
+    <div class="section-label">Boka</div>
+    <h2 class="section-title">Redo för ditt<br><em>drömhår?</em></h2>
+    <p class="cta-text">
+      Boka enkelt online via Cliento, ring oss eller maila. Vi erbjuder även kvälls- och helgtider — perfekt för dig med ett fullt schema.
+    </p>
+  </div>
+  <div class="cta-card">
+    <div class="cta-card-title">Hitta & kontakta oss</div>
+    <div class="cta-info">
+      <div class="cta-info-row">
+        <span class="cta-info-icon">📍</span>
+        <div class="cta-info-text">
+          <strong>Torggatan 8A, Mariehamn</strong>
+          Centrala Mariehamn, nära torget
+        </div>
+      </div>
+      <div class="cta-info-row">
+        <span class="cta-info-icon">📞</span>
+        <div class="cta-info-text">
+          <strong>018-15016</strong>
+          Mån–Fre samt vissa kvällar & helger
+        </div>
+      </div>
+      <div class="cta-info-row">
+        <span class="cta-info-icon">✉</span>
+        <div class="cta-info-text">
+          <strong>info@hairbyjulia.ax</strong>
+          Svarar inom 24 timmar
+        </div>
+      </div>
+    </div>
+    <a href="https://cliento.com/business/hair-by-julia-hairbyjulia/#service" target="_blank" class="btn-book-large">Boka tid online</a>
+    <a href="tel:01815016" class="btn-call">Ring oss — 018-15016</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Hair <span>by Julia</span></div>
+    <div class="footer-tagline">Frisörsalong i centrala Mariehamn sedan 2010. Sju passionerade frisörer som bryr sig om ditt hår.</div>
+  </div>
+  <div>
+    <div class="footer-col-title">Navigation</div>
+    <ul class="footer-links">
+      <li><a href="#services">Tjänster</a></li>
+      <li><a href="#about">Om oss</a></li>
+      <li><a href="#contact">Kontakt & hitta oss</a></li>
+      <li><a href="https://cliento.com/business/hair-by-julia-hairbyjulia/#service" target="_blank">Boka tid</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">Kontakt</div>
+    <ul class="footer-links">
+      <li><a href="mailto:info@hairbyjulia.ax">info@hairbyjulia.ax</a></li>
+      <li><a href="tel:01815016">018-15016</a></li>
+      <li><a href="#">Torggatan 8A, Mariehamn</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-copy">
+  <span class="footer-copy-text">© 2025 Hair by Julia — Mariehamn, Åland</span>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/hairbyjuliaax/" target="_blank">Instagram</a>
+    <a href="https://www.facebook.com/hbjulia/" target="_blank">Facebook</a>
+  </div>
+</div>
+
+<!-- DEMO BANNER -->
+<div class="demo-banner" id="demoBanner">
+  <button class="demo-close" onclick="document.getElementById('demoBanner').style.display='none'">×</button>
+  <div class="demo-banner-title">✦ Demo-sida</div>
+  <div class="demo-banner-text">Denna sida är skapad av Strand Performance som ett kostnadsfritt exempel.</div>
+  <a href="https://strandperformance.se" target="_blank" class="demo-banner-cta">Uppgradera din hemsida →</a>
+</div>
+
+<script>
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+  });
+</script>
+</body>
+</html>
